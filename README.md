@@ -13,6 +13,7 @@ assets/img/teasers/*.webp  the image on the card of each paper or project: 1200 
 assets/img/figures/*.webp  the same figures at full size, opened by a click on a card image
 tools/make_thumbs.py       builds both sets (same margin and background for all)
 papers/<name>.pdf          author version of a paper, main text and appendix in one file
+acceptance/<name>.pdf      proof of acceptance for a paper (linked from the CV)
 favicon.ico, assets/img/favicon.svg
 ```
 
@@ -32,6 +33,9 @@ then open <http://localhost:4173>.
 - **Papers**: the address of each file in `papers/` is permanent (it is linked from the CV). To
   update a paper, replace the file and keep its name. `robots.txt` asks search engines not to
   fetch the manuscripts that are still under review; remove a line there once that paper is out.
+- **Acceptance proofs**: `acceptance/sbls.pdf` and `acceptance/qcv.pdf` (AAAI 2027) are linked
+  from the CV, so their addresses are permanent too. They currently hold a screenshot of the
+  OpenReview decision; to switch to the official notification, replace the file and keep its name.
 - **News**: add an `<li class="row">` at the top of the list in the `News` section.
 - **Publications and projects**: copy an `<article class="pub">` block. Add the figure to
   `tools/make_thumbs.py` and run `python tools/make_thumbs.py <key>`; it writes the card image
