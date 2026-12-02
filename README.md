@@ -34,8 +34,10 @@ then open <http://localhost:4173>.
   update a paper, replace the file and keep its name. `robots.txt` asks search engines not to
   fetch the manuscripts that are still under review; remove a line there once that paper is out.
 - **Acceptance proofs**: `acceptance/sbls.pdf` and `acceptance/qcv.pdf` (AAAI 2027) are linked
-  from the CV, so their addresses are permanent too. They currently hold a screenshot of the
-  OpenReview decision; to switch to the official notification, replace the file and keep its name.
+  from the CV and from the `Acceptance` buttons and the News item on the page, so their addresses
+  are permanent too. Page 1 is the official AAAI-27 decision email (header and acceptance
+  paragraphs, captured at native resolution); page 2 is the OpenReview decision page. To update
+  one, replace the file and keep its name.
 - **News**: add an `<li class="row">` at the top of the list in the `News` section.
 - **Publications and projects**: copy an `<article class="pub">` block. Add the figure to
   `tools/make_thumbs.py` and run `python tools/make_thumbs.py <key>`; it writes the card image
