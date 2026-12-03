@@ -2,33 +2,56 @@
 (function () {
   "use strict";
 
-  // Hairline under the header once the page is scrolled.
-  var header = document.querySelector(".site-header");
-  function onScroll() {
-    if (header) header.classList.toggle("scrolled", window.scrollY > 8);
-  }
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  // ---- Publications: "Selected" / "All Papers" ----------------------------------------------
+  // Without this script (no "js" class on <html>) every paper is listed and the switch is hidden.
+  var pubs = document.getElementById("publications");
+  var btnSelected = document.getElementById("pub-selected");
+  var btnAll = document.getElementById("pub-all");
 
-  // Highlight the navigation link of the section in view.
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
-  var sections = links
-    .map(function (link) { return document.getElementById(link.getAttribute("href").slice(1)); })
-    .filter(Boolean);
-  if ("IntersectionObserver" in window && sections.length) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        links.forEach(function (link) {
-          link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
-        });
-      });
-    }, { rootMargin: "-30% 0px -60% 0px" });
-    sections.forEach(function (section) { observer.observe(section); });
+  function showAll(all) {
+    if (!pubs) return;
+    pubs.classList.toggle("show-all", all);
+    if (btnSelected && btnAll) {
+      btnSelected.classList.toggle("selected-button", !all);
+      btnAll.classList.toggle("selected-button", all);
+      btnSelected.setAttribute("aria-pressed", String(!all));
+      btnAll.setAttribute("aria-pressed", String(all));
+    }
   }
 
-  // A click on a card image shows the whole figure at full size. Without this script the link
-  // opens the image file itself.
+  if (pubs && btnSelected && btnAll) {
+    var total = pubs.querySelectorAll(".pub, .pub-note").length;
+    var selected = pubs.querySelectorAll(".pub[data-selected]").length;
+    btnSelected.textContent = "Selected (" + selected + ")";
+    btnAll.textContent = "All Papers (" + total + ")";
+    btnSelected.addEventListener("click", function () { showAll(false); });
+    btnAll.addEventListener("click", function () { showAll(true); });
+  }
+
+  // A link to a paper that "Selected" hides (from the news, a project, or another site) shows all
+  // papers first, so the browser can scroll to it.
+  function isHidden(el) {
+    return pubs && pubs.contains(el) && !pubs.classList.contains("show-all") &&
+      el.matches(".pub:not([data-selected]), .pub-note");
+  }
+  function targetOf(hash) {
+    if (!hash || hash.length < 2) return null;
+    try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return null; }
+  }
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest ? event.target.closest('a[href^="#"]') : null;
+    var target = link && targetOf(link.getAttribute("href"));
+    if (target && isHidden(target)) showAll(true);
+  });
+  window.addEventListener("hashchange", function () {
+    var target = targetOf(location.hash);
+    if (target && isHidden(target)) { showAll(true); target.scrollIntoView(); }
+  });
+  var initial = targetOf(location.hash);
+  if (initial && isHidden(initial)) { showAll(true); initial.scrollIntoView(); }
+
+  // ---- A click on a card image shows the whole figure at full size --------------------------
+  // Without this script the link opens the image file itself.
   var thumbs = Array.prototype.slice.call(document.querySelectorAll("a.pub-thumb[data-zoom]"));
   if (thumbs.length && typeof HTMLDialogElement === "function") {
     var dialog = document.createElement("dialog");
