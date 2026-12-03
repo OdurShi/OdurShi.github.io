@@ -3,19 +3,21 @@
 A single static page: `index.html`, one stylesheet, one small script. No build step and no
 external requests, so it can be opened from disk or served by any static host.
 
-The layout follows Hanshi Sun's homepage (<https://preminstrel.com>): photo on the left of the
-bio, a timeline of news, and paper cards with the figure on the left, where first-author work is
-highlighted and a "Selected / All Papers" switch filters the list.
+The look copies Hanshi Sun's homepage (<https://preminstrel.com>) one for one: the same font
+(Optima, then Georgia), colors, sizes and spacing, taken from its `red.css`; photo on the left of
+the bio, a timeline of news, paper cards with the figure on the left, first-author work
+highlighted, a "Selected / All Papers" switch, and a "Services"-style list for the background.
+The page content follows the CV (`Resume_ShangqingShi.pdf`): keep both in step.
 
 ```text
 index.html                 all content
-assets/css/style.css       colors at the top, then components
-assets/js/main.js          "Selected / All Papers" switch, click-to-enlarge figures
+assets/css/style.css       the reference page's rules, then the few additions (marked "added")
+assets/js/main.js          "Selected / All Papers" switch, click-to-enlarge figures, photo hover
 assets/img/profile.jpg     portrait (square, 560 px or larger; shown at 280 px)
 assets/img/logos/          small institution and venue logos shown inside the text
 assets/img/icons/          contact icons (email, GitHub, Google Scholar, OpenReview)
-assets/img/teasers/*.webp  the image on the card of each paper or project: 1200 x 750 px, except
-                           three wide figures that keep their own shape and span the card
+assets/img/teasers/*.webp  the image on the card of each paper or project (320 px wide on the
+                           card): 1200 x 750 px, except three wide figures that keep their shape
 assets/img/figures/*.webp  the same figures at full size, opened by a click on a card image
 tools/make_thumbs.py       builds both sets (same margin and background for all)
 papers/<name>.pdf          author version of a paper, main text and appendix in one file
@@ -45,8 +47,9 @@ then open <http://localhost:4173>.
   paragraphs, captured at native resolution); page 2 is the OpenReview decision page. To update
   one, replace the file and keep its name.
 - **News**: add an `<li>` at the top of the list in the `News` section. Its class is the year
-  (`y2024` to `y2027`, which colors the dot and the date); add `big` to highlight the item. The
-  date goes in `<time class="tl-date">` as `YYYY/MM`. The box scrolls once the list is long.
+  (`y2022` to `y2027`, which colors the dot and the date); add `big` to highlight the item. The
+  date goes in `<time class="news-date">` (`YYYY/MM`, or `YYYY/MM/DD` as on the reference page),
+  the text in `<span class="news-content">`. The box scrolls once the list is long.
 - **Publications and projects**: copy an `<article class="pub">` block. Add `highlight` to the
   class for first-author or co-first-author work (yellow background) and the attribute
   `data-selected` to list a paper under "Selected"; the counts on the switch update themselves.
@@ -54,15 +57,19 @@ then open <http://localhost:4173>.
   `tools/make_thumbs.py` and run `python tools/make_thumbs.py <key>`; it writes the card image
   `assets/img/teasers/<key>.webp` (a 1200 x 750 canvas with the same margin as the others) and
   the full-size figure `assets/img/figures/<key>.webp`. In the block, the `<img>` points to the
-  card image and the surrounding link to the full-size figure. A figure much wider than 16:10
-  goes into `WIDE` in the script and gets `class="pub pub--wide"`: it is then shown across the
-  card in its own shape, and the `width` and `height` of its `<img>` are the size the script
-  prints. Use `class="venue-abbr"` for the venue (or the years of a project) and
-  `class="venue-abbr review"` for work under review.
+  card image and the surrounding link (`<a class="pub-img">`) to the full-size figure. A figure
+  much wider than 16:10 goes into `WIDE` in the script; give its `<img>` the `width` and `height`
+  the script prints. The venue goes in `<span class="venue-abbr">` followed by details in plain
+  text (for work under review: `Under review` in the badge, then "at <venue>").
+- **Background**: one `<li>` per position in `<ul class="services-list">`, dates in a
+  `venue-abbr` badge at the end.
 - **Logos in the text**: put a small square image in `assets/img/logos/` and use
   `<img class="inline-icon" ...>` in the bio or `<img class="inline-icon-sm" ...>` in the news.
-- **Colors and fonts**: the variables at the top of `assets/css/style.css`; the font is Optima
-  (Georgia where Optima is not installed), as on the reference page.
+- **Chinese name, photo caption, visitor globe**: the reference page has all three; each has a
+  commented slot in `index.html` (after the name, under the photo, in the footer).
+- **Colors and fonts**: as on the reference page, written out in `assets/css/style.css` (links
+  `#224b8d`, red `#bb0000`, highlight `#ffffd0`, badges `#eef2f7`); the font is Optima, or
+  Georgia where Optima is not installed.
 
 ## Publishing with GitHub Pages
 

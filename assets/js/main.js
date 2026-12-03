@@ -52,7 +52,7 @@
 
   // ---- A click on a card image shows the whole figure at full size --------------------------
   // Without this script the link opens the image file itself.
-  var thumbs = Array.prototype.slice.call(document.querySelectorAll("a.pub-thumb[data-zoom]"));
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll("a.pub-img[data-zoom]"));
   if (thumbs.length && typeof HTMLDialogElement === "function") {
     var dialog = document.createElement("dialog");
     dialog.className = "lightbox";
@@ -113,6 +113,26 @@
       figure.removeAttribute("src");
       if (opener) opener.focus({ preventScroll: true });
       opener = null;
+    });
+  }
+
+  // ---- Bio photo: with more than one photo in the stack, hovering shows the next one ---------
+  // (as on the reference page); leaving the photo goes back to the first.
+  var stack = document.querySelector("#bio-photo .bio-photo-stack");
+  var photos = stack ? stack.querySelectorAll("img") : [];
+  if (photos.length > 1) {
+    var photoCaption = document.querySelector("#bio-photo .bio-caption");
+    var nextPhoto = 1;
+    stack.classList.add("multi");
+    stack.addEventListener("mouseenter", function () {
+      Array.prototype.forEach.call(photos, function (img) { img.classList.remove("active"); });
+      photos[nextPhoto].classList.add("active");
+      if (photoCaption) photoCaption.textContent = photos[nextPhoto].getAttribute("data-caption") || "";
+      nextPhoto = nextPhoto === photos.length - 1 ? 1 : nextPhoto + 1;
+    });
+    stack.addEventListener("mouseleave", function () {
+      Array.prototype.forEach.call(photos, function (img) { img.classList.remove("active"); });
+      if (photoCaption) photoCaption.textContent = photos[0].getAttribute("data-caption") || "";
     });
   }
 
