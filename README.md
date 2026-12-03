@@ -36,6 +36,8 @@ then open <http://localhost:4173>.
 ## Updating
 
 - **Photo**: replace `assets/img/profile.jpg` (keep the file name).
+- **Stylesheet or script changed**: change the `?v=` date after `style.css` and `main.js` in
+  `index.html`, so that browsers fetch the new file instead of a cached copy.
 - **CV**: not linked at the moment. To add it, put the PDF in `assets/cv/` and add a link to the
   row of icons under the introduction (`<p class="bio-links">`).
 - **Papers**: the address of each file in `papers/` is permanent (it is linked from the CV). To
