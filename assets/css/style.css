@@ -274,11 +274,6 @@ h2 {
 .pub-toggle {
   margin-bottom: 1em;
 }
-/* added: the Selected / All switch needs the script; without it every paper is listed */
-.pub-toggle .toggle { display: none; }
-.js .pub-toggle .toggle { display: inline; }
-.js #publications:not(.show-all) .pub:not([data-selected]),
-.js #publications:not(.show-all) .pub-note { display: none; }
 
 .pub {
   display: flex;
@@ -329,7 +324,7 @@ h2 {
 .pub-authors {
   margin-bottom: .4em;
 }
-.pub-authors strong, .pub-note strong {
+.pub-authors strong {
   text-decoration: underline;
   text-decoration-color: #bb0000;
   text-decoration-thickness: 1.5px;
@@ -364,12 +359,6 @@ h2 {
   font-size: .95em;
   font-style: italic;
 }
-/* added: the further manuscript without a figure, shown under "All Papers" */
-.pub-note {
-  line-height: 1.45;
-  margin: -.2em 0 1.2em;
-  padding: 0 1em;
-}
 
 /* added: a click on a card figure opens it at full size */
 a.pub-img { display: block; }
@@ -395,22 +384,6 @@ a.pub-img[data-zoom]:hover::after, a.pub-img[data-zoom]:focus-visible::after { o
   line-height: 1.7;
 }
 
-/* ===== Toggle buttons ===== */
-.button {
-  border: none;
-  background-color: transparent;
-  padding: 0;
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-  outline: none;
-  color: #666;
-}
-.button.selected-button {
-  color: #089797;
-  font-weight: bold;
-}
-
 /* ===== Footer ===== */
 .footer { margin-top: 2.5em; }
 .footer p { color: darkgray; }
@@ -426,7 +399,7 @@ a.pub-img[data-zoom]:hover::after, a.pub-img[data-zoom]:focus-visible::after { o
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-a:focus-visible, .button:focus-visible {
+a:focus-visible {
   outline: 2px solid #224b8d;
   outline-offset: 2px;
   border-radius: 3px;
@@ -483,7 +456,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .news-box { max-height: 320px; }
   .news-box li { flex-direction: column; gap: .05em; padding-left: .7em; }
   .news-date { min-width: 0; }
-  .pub-note { padding: 0 .8em; }
 }
 
 /* ===== added: motion and print ===== */
@@ -492,9 +464,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   * { transition: none !important; animation: none !important; }
 }
 @media print {
-  .pub-toggle .toggle, a.pub-img[data-zoom]::after { display: none; }
-  .js #publications .pub { display: flex !important; }
-  .js #publications .pub-note { display: block !important; }
+  a.pub-img[data-zoom]::after { display: none; }
   .news-box { max-height: none; overflow: visible; }
   .pub, .news-box li { break-inside: avoid; }
 }

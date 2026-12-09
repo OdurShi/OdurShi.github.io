@@ -6,13 +6,14 @@ external requests, so it can be opened from disk or served by any static host.
 The look copies Hanshi Sun's homepage (<https://preminstrel.com>) one for one: the same font
 (Optima, then Georgia), colors, sizes and spacing, taken from its `red.css`; photo on the left of
 the bio, a timeline of news, paper cards with the figure on the left, first-author work
-highlighted, a "Selected / All Papers" switch, and a "Services"-style list for the background.
+highlighted, and a "Services"-style list for the background. Unlike the reference page there is
+no "Selected / All Papers" switch: every paper is listed.
 The page content follows the CV (`Resume_ShangqingShi.pdf`): keep both in step.
 
 ```text
 index.html                 all content
 assets/css/style.css       the reference page's rules, then the few additions (marked "added")
-assets/js/main.js          "Selected / All Papers" switch, click-to-enlarge figures, photo hover
+assets/js/main.js          click-to-enlarge figures, photo hover
 assets/img/profile.jpg     portrait (square, 560 px or larger; shown at 280 px)
 assets/img/logos/          small institution and venue logos shown inside the text
 assets/img/icons/          contact icons (email, GitHub, Google Scholar, OpenReview)
@@ -55,9 +56,7 @@ then open <http://localhost:4173>.
   date goes in `<time class="news-date">` (`YYYY/MM`, or `YYYY/MM/DD` as on the reference page),
   the text in `<span class="news-content">`. The box scrolls once the list is long.
 - **Publications and projects**: copy an `<article class="pub">` block. Add `highlight` to the
-  class for first-author or co-first-author work (yellow background) and the attribute
-  `data-selected` to list a paper under "Selected"; the counts on the switch update themselves.
-  A link to a paper that "Selected" hides shows all papers first. Add the figure to
+  class for first-author or co-first-author work (yellow background). Add the figure to
   `tools/make_thumbs.py` and run `python tools/make_thumbs.py <key>`; it writes the card image
   `assets/img/teasers/<key>.webp` (a 1200 x 750 canvas with the same margin as the others) and
   the full-size figure `assets/img/figures/<key>.webp`. In the block, the `<img>` points to the

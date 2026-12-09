@@ -12,7 +12,7 @@
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="favicon.ico" sizes="32x32">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261203">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261209">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body id="top">
@@ -49,8 +49,9 @@
           and label spaces change. My recent work covers on-policy distillation that is robust to prompt variation
           (<a href="#vdopd">VD-OPD</a>), label-efficient training of models that follow edited instructions
           (<a href="#sigma">SIGMA</a>), classifiers whose label sets evolve after deployment
-          (<a href="#sbls">SBLS</a>), and test-time correction of multimodal reasoning
-          (<a href="#qcv">QCV</a>). Before that I worked on reinforcement learning and optimization for
+          (<a href="#sbls">SBLS</a>), test-time correction of multimodal reasoning
+          (<a href="#qcv">QCV</a>), and choosing the training resolution of vision-language models pair by pair
+          (<a href="#rat">RAT</a>). Before that I worked on reinforcement learning and optimization for
           wireless systems.
         </p>
         <p class="email-line">
@@ -105,17 +106,15 @@
     </section>
 
     <!-- ============================== Publications ============================== -->
-    <!-- "highlight" = first-author or co-first-author work; data-selected = shown under "Selected". -->
+    <!-- All papers are listed. "highlight" = first-author or co-first-author work. -->
     <section id="publications" aria-labelledby="pub-title">
       <h2 id="pub-title">Publications</h2>
       <p class="pub-toggle">
-        <span class="toggle"><button type="button" class="button selected-button" id="pub-selected" aria-pressed="true">Selected</button> /
-        <button type="button" class="button" id="pub-all" aria-pressed="false">All Papers</button>.</span>
         <span style="background-color: #ffffd0;">First-author</span> and co-first-author papers are highlighted; <sup>*</sup> equal contribution.
       </p>
 
 
-      <article class="pub highlight" id="sbls" data-selected>
+      <article class="pub highlight" id="sbls">
         <a class="pub-img" href="assets/img/figures/sbls.webp" data-zoom>
           <span class="sr-only">Enlarge figure: </span><img src="assets/img/teasers/sbls.webp"
             alt="Timely edit recall plotted against safety: SBLS lies above and to the right of four baselines and needs 3.5 times fewer observations than fixed-horizon selection."
@@ -132,7 +131,7 @@
         </div>
       </article>
 
-      <article class="pub" id="qcv" data-selected>
+      <article class="pub" id="qcv">
         <a class="pub-img" href="assets/img/figures/qcv.webp" data-zoom>
           <span class="sr-only">Enlarge figure: </span><img src="assets/img/teasers/qcv.webp"
             alt="Radar chart of evidence quality for self-consistency, implication and QCV, above a table of accuracy gains for four vision-language models on four datasets."
@@ -148,7 +147,7 @@
         </div>
       </article>
 
-      <article class="pub highlight" id="mrime" data-selected>
+      <article class="pub highlight" id="mrime">
         <a class="pub-img" href="assets/img/figures/mrime.webp" data-zoom>
           <span class="sr-only">Enlarge figure: </span><img src="assets/img/teasers/mrime.webp"
             alt="Flowchart of the MRIME-CD algorithm."
@@ -197,7 +196,7 @@
       </article>
 
 
-      <article class="pub highlight" id="vdopd" data-selected>
+      <article class="pub highlight" id="vdopd">
         <a class="pub-img" href="assets/img/figures/vdopd.webp" data-zoom>
           <span class="sr-only">Enlarge figure: </span><img src="assets/img/teasers/vdopd.webp"
             alt="Three panels: existing on-policy distillation copies one teacher signal; two prompt views of the same teacher can disagree; VD-OPD supervises the student with what both views support."
@@ -213,7 +212,7 @@
         </div>
       </article>
 
-      <article class="pub highlight" id="sigma" data-selected>
+      <article class="pub highlight" id="sigma">
         <a class="pub-img" href="assets/img/figures/sigma.webp" data-zoom>
           <span class="sr-only">Enlarge figure: </span><img src="assets/img/teasers/sigma.webp"
             alt="Three panels: one request under original, revised and reordered guidance; a model trained on fixed guidance keeps the old answer or changes it unnecessarily; SIGMA answers correctly in both cases."
@@ -229,9 +228,23 @@
         </div>
       </article>
 
-      <p class="pub-note" id="rat"><a href="papers/rat.pdf"><em>Training Vision-Language Models with Margin-Based Resolution Selection</em></a>
-        (H. Yu, <strong>S. Shi</strong>, J. Xiao, Z. Yang, Y. Wang, D. Gao, S. Huang, X. Yan) is a
-        further manuscript under review at CVPR 2027 (<a href="https://github.com/OdurShi/rat">code</a>).</p>
+      <article class="pub" id="rat">
+        <a class="pub-img" href="assets/img/figures/rat.webp" data-zoom>
+          <span class="sr-only">Enlarge figure: </span><img src="assets/img/teasers/rat.webp"
+            alt="Two receipts whose totals differ. A shared reader compares both candidate totals: at low resolution the digits are blurred and the margins fail, at high resolution both margins pass. RAT then trains the pair at low resolution, at high resolution, or skips it."
+            width="1200" height="750" loading="lazy"></a>
+        <div class="pub-content">
+          <h4 class="pub-title"><a href="papers/rat.pdf">Training Vision-Language Models with Margin-Based Resolution Selection</a></h4>
+          <div class="pub-authors">H. Yu, <strong>S. Shi</strong>, J. Xiao, Z. Yang, Y. Wang, D. Gao, S. Huang, X. Yan</div>
+          <div class="pub-venue"><span class="venue-abbr">Under review</span> at CVPR 2027</div>
+          <div class="pub-links"><a href="papers/rat.pdf">paper</a> / <a href="https://github.com/OdurShi/rat">code</a></div>
+          <div class="pub-tagline">RAT (Representation-Aware Training) takes pairs of images that share a question
+            but differ in one detail that changes the answer. A lightweight reader on frozen visual features scores
+            both answers, and each pair is trained at the cheapest resolution where both correct answers clear a
+            margin. At matched compute on three backbones, the share of 4,800 held-out pairs with both answers
+            correct rises by 2.70–3.11 points over the strongest baseline.</div>
+        </div>
+      </article>
     </section>
 
     <!-- ============================== Projects ============================== -->
@@ -330,6 +343,6 @@
     </center>
   </footer>
 
-  <script src="assets/js/main.js?v=20261203" defer></script>
+  <script src="assets/js/main.js?v=20261209" defer></script>
 </body>
 </html>

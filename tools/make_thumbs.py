@@ -52,6 +52,7 @@ FIGURES: dict[str, str] = {
     "ap": "AP-Deployment_Cell-Free-ISAC/code/cell-free-isac-ap-deployment/assets/paper_figures/fig01.png",
     "vdopd": "VD-OPD/code/vd-opd/assets/paper_figures/fig01.png",
     "sigma": "SIGMA/code/sigma/assets/paper_figures/fig01.png",
+    "rat": "RAT/code/rat/assets/paper_figures/fig01.png",
     "resplat": "4DReSplat/code/4dresplat/assets/paper_figures/fig01.png",
 }
 
@@ -64,6 +65,7 @@ PDF_CROPS: dict[str, tuple[str, int, tuple[float, float, float, float]]] = {
     "ap": ("AP-Deployment_Cell-Free-ISAC/paper/*.pdf", 2, (334.0, 81.0, 542.0, 251.0)),
     "vdopd": ("VD-OPD/paper/*.pdf", 2, (127.0, 80.0, 485.5, 220.5)),
     "sigma": ("SIGMA/paper/*.pdf", 2, (104.0, 78.0, 508.0, 208.0)),
+    "rat": ("RAT/paper/*.pdf", 1, (316.0, 180.0, 554.0, 340.0)),
     "resplat": ("4DReSplat/*.pdf", 1, (108.0, 223.1, 504.0, 396.8)),
 }
 
