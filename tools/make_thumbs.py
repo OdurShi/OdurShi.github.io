@@ -46,7 +46,7 @@ FULL_MARGIN = 40
 # key -> the figure that represents the work best (always used whole, never cropped to fit)
 FIGURES: dict[str, str] = {
     "sbls": "SBLS/code/sbls/assets/paper_figures/fig01.png",
-    "qcv": "QCV/code/qcv/assets/paper_figures/fig01.png",
+    "qcv": "homepage/assets/img/figures/qcv.webp",  # Figure 1 of the camera-ready, not in the repository
     "mrime": "MRIME-CD_EDECO/code/mrime/assets/paper_figures/fig02.png",
     "edeco": "MRIME-CD_EDECO/code/edeco/assets/paper_figures/fig01.png",
     "ap": "AP-Deployment_Cell-Free-ISAC/code/cell-free-isac-ap-deployment/assets/paper_figures/fig01.png",
@@ -59,7 +59,7 @@ FIGURES: dict[str, str] = {
 # key -> (PDF in the workspace, 1-based page, crop box in PDF points) of the same figure
 PDF_CROPS: dict[str, tuple[str, int, tuple[float, float, float, float]]] = {
     "sbls": ("SBLS/paper/*.pdf", 1, (322.0, 212.0, 556.0, 357.0)),
-    "qcv": ("QCV/paper/*.pdf", 1, (317.0, 212.0, 560.0, 453.0)),
+    "qcv": ("homepage/papers/qcv.pdf", 1, (318.0, 228.0, 560.0, 410.0)),  # camera-ready
     "mrime": ("MRIME-CD_EDECO/paper/s10586*.pdf", 7, (50.5, 56.2, 545.2, 364.9)),
     "edeco": ("MRIME-CD_EDECO/paper/biomimetics*.pdf", 7, (94.0, 246.0, 508.5, 546.0)),
     "ap": ("AP-Deployment_Cell-Free-ISAC/paper/*.pdf", 2, (334.0, 81.0, 542.0, 251.0)),

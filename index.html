@@ -121,8 +121,8 @@
             width="1200" height="750" loading="lazy"></a>
         <div class="pub-content">
           <h4 class="pub-title"><a href="papers/sbls.pdf">Open-World Classification as Bayesian Model Selection over Evolving Label Spaces</a></h4>
-          <div class="pub-authors"><strong>S. Shi</strong>, M. Zhang, Y. Hu, H. Zhang, S. Hu, Z. Huang, Z. Lin, X. Zhang</div>
-          <div class="pub-venue"><span class="venue-abbr">AAAI 2027</span> AAAI Conference on Artificial Intelligence <span class="role">First author</span></div>
+          <div class="pub-authors"><strong>S. Shi</strong><sup>*</sup>, M. Zhang<sup>*</sup>, Y. Hu, H. Zhang, S. Hu, Z. Huang, Z. Lin, X. Zhang</div>
+          <div class="pub-venue"><span class="venue-abbr">AAAI 2027</span> AAAI Conference on Artificial Intelligence <span class="role">Co-first author</span></div>
           <div class="pub-links"><a href="papers/sbls.pdf">paper</a> / <a href="acceptance/sbls.pdf" title="AAAI-27 acceptance notification (PDF)">acceptance</a> / <a href="https://github.com/OdurShi/sbls">code</a></div>
           <div class="pub-tagline">SBLS decides when a deployed text classifier's label set should change
             (<em>stay</em>, <em>add</em> or <em>split</em>) by sequential Bayesian model selection, testing each proposed
@@ -134,16 +134,17 @@
       <article class="pub" id="qcv">
         <a class="pub-img" href="assets/img/figures/qcv.webp" data-zoom>
           <span class="sr-only">Enlarge figure: </span><img src="assets/img/teasers/qcv.webp"
-            alt="Radar chart of evidence quality for self-consistency, implication and QCV, above a table of accuracy gains for four vision-language models on four datasets."
+            alt="Counting the spheres in a scene. Asking the same question three times gives three each time, which is wrong; QCV also asks for the large and the small spheres, finds that 3 is not 2 + 2, and corrects the answer to four."
             width="1200" height="750" loading="lazy"></a>
         <div class="pub-content">
           <h4 class="pub-title"><a href="papers/qcv.pdf">Questions as Codes: Correcting Multimodal Reasoning at Test Time</a></h4>
-          <div class="pub-authors">J. Chen, M. Zhang, <strong>S. Shi</strong>, H. Zhang, X. Sun, X. Zhang</div>
+          <div class="pub-authors">J. Chen<sup>*</sup>, M. Zhang<sup>*</sup>, <strong>S. Shi</strong>, H. Zhang, X. Sun, X. Zhang</div>
           <div class="pub-venue"><span class="venue-abbr">AAAI 2027</span> AAAI Conference on Artificial Intelligence</div>
           <div class="pub-links"><a href="papers/qcv.pdf">paper</a> / <a href="acceptance/qcv.pdf" title="AAAI-27 acceptance notification (PDF)">acceptance</a> / <a href="https://github.com/OdurShi/qcv">code</a></div>
           <div class="pub-tagline">QCV corrects a frozen vision-language model at test time by asking relation-linked
-            questions and projecting the answer distributions onto jointly feasible answer codes. Macro accuracy on
-            CLEVR, GQA, ChartQA and AGQA-Decomp rises from 73.9% to 78.4%.</div>
+            questions and projecting the answer distributions onto jointly feasible answer codes. Averaged over CLEVR,
+            GQA and ChartQA, accuracy rises from 73.1% to 77.3% on LLaVA-OneVision-7B and from 77.6% to 80.8% on
+            InternVL3-8B; on Qwen2.5-VL-7B it is 88.9%, on par with asking the target question alone (88.8%).</div>
         </div>
       </article>
 
