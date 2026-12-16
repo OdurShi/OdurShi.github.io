@@ -46,7 +46,7 @@ FULL_MARGIN = 40
 # key -> the figure that represents the work best (always used whole, never cropped to fit)
 FIGURES: dict[str, str] = {
     "sbls": "SBLS/code/sbls/assets/paper_figures/fig01.png",
-    "qcv": "homepage/assets/img/figures/qcv.webp",  # Figure 1 of the camera-ready, not in the repository
+    "qcv": "QCV/code/qcv/assets/paper_figures/fig01.png",
     "mrime": "MRIME-CD_EDECO/code/mrime/assets/paper_figures/fig02.png",
     "edeco": "MRIME-CD_EDECO/code/edeco/assets/paper_figures/fig01.png",
     "ap": "AP-Deployment_Cell-Free-ISAC/code/cell-free-isac-ap-deployment/assets/paper_figures/fig01.png",
