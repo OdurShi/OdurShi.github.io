@@ -51,6 +51,8 @@ then open <http://localhost:4173>.
   one, replace the file and keep its name. The same two pages are also merged in front of
   `papers/sbls.pdf` and `papers/qcv.pdf`, so the paper links carry the proof too. When you
   replace one of these papers, merge the proof in front of it again.
+  Since 2026-12-16 both files hold the AAAI-27 camera-ready version; `papers/sbls.pdf` is
+  followed by its technical appendix, `papers/qcv.pdf` has none.
 - **News**: add an `<li>` at the top of the list in the `News` section. Its class is the year
   (`y2022` to `y2027`, which colors the dot and the date); add `big` to highlight the item. The
   date goes in `<time class="news-date">` (`YYYY/MM`, or `YYYY/MM/DD` as on the reference page),
